@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixMyMention — They advise. We fix. AI visibility audits &amp; fixes for small businesses</title>
+<meta name="description" content="Monitoring tools hand you an AI visibility score and a to-do list. FixMyMention implements the fixes — llms.txt, AI-crawler access, schema, FAQ structure — and re-measures your score every month.">
+<style>
+  :root{
+    --ink:#1c2430; --navy:#10243e; --muted:#5a6a7d; --line:#e2e6ec;
+    --bg:#f6f7f9; --amber:#ffb020; --amber-dark:#8a5a00; --green:#177245;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header.site{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{font-weight:800;font-size:20px;color:var(--navy);text-decoration:none}
+  .logo span{color:var(--amber-dark)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:15px}
+  nav a:hover{color:var(--navy)}
+  .hero{background:var(--navy);color:#fff;border-radius:16px;padding:56px 44px;margin:10px 0 8px}
+  .eyebrow{letter-spacing:.14em;font-size:12.5px;font-weight:700;color:var(--amber);text-transform:uppercase}
+  .hero h1{font-size:46px;line-height:1.08;margin:14px 0 16px}
+  .hero p{font-size:18.5px;color:#d7e1ee;max-width:720px;margin:0 0 26px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:9px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--amber);color:#231a00}
+  .btn-primary:hover{background:#ffc44d}
+  .btn-ghost{background:transparent;color:#fff;border-color:#47617f}
+  .btn-ghost:hover{border-color:#fff}
+  .honest{margin-top:22px;font-size:14px;color:#9fb2c9;max-width:680px}
+  section{padding:44px 0 6px}
+  h2{font-size:29px;margin:0 0 10px;color:var(--navy)}
+  .sub{color:var(--muted);font-size:17px;max-width:760px;margin:0 0 24px}
+  table.compare{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff}
+  table.compare th,table.compare td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.compare thead th{background:var(--bg);color:var(--navy)}
+  table.compare td.us{background:#fff8e6;font-weight:600}
+  .yes{color:var(--green);font-weight:800}
+  .no{color:#b3bcc7}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .step .n{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--amber-dark)}
+  .step h3{margin:8px 0 8px;font-size:19px;color:var(--navy)}
+  .step p{margin:0;color:var(--muted);font-size:15.5px}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;list-style:none;padding:0;margin:0}
+  .checks li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);font-size:16px}
+  .checks li::before{content:"\2713";position:absolute;left:2px;color:var(--green);font-weight:800}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+  .plan.featured{border:2px solid var(--amber);background:#fffdf4}
+  .plan h3{margin:0 0 4px;font-size:18px;color:var(--navy)}
+  .plan .price{font-size:36px;font-weight:800;margin:8px 0 2px}
+  .plan .per{color:var(--muted);font-size:14.5px}
+  .plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
+  .plan ul li{padding:6px 0 6px 24px;position:relative;font-size:15.5px;color:#33404f}
+  .plan ul li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:800}
+  .plan .btn{text-align:center}
+  .tag{display:inline-block;background:var(--amber);color:#231a00;font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 10px;border-radius:99px;text-transform:uppercase}
+  .faq details{border-bottom:1px solid var(--line);padding:16px 0}
+  .faq summary{font-weight:700;font-size:17px;cursor:pointer;color:var(--navy)}
+  .faq p{color:#33404f;max-width:820px;margin:10px 0 2px}
+  .minicheck{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .minicheck form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;margin-top:16px}
+  .minicheck label{font-size:13.5px;font-weight:700;color:var(--navy);display:block;margin-bottom:5px}
+  .minicheck input{width:100%;padding:12px;border:1px solid #c8d0da;border-radius:8px;font-size:15.5px}
+  .form-note{font-size:14px;color:var(--muted);margin-top:12px}
+  .status{font-size:15px;margin-top:14px;font-weight:600}
+  footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px;color:var(--muted);font-size:13.5px}
+  @media (max-width:820px){
+    .steps,.pricing{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+    .minicheck form{grid-template-columns:1fr}
+    .hero{padding:38px 24px}
+    .hero h1{font-size:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="logo" href="#">FixMy<span>Mention</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#fixes">What gets fixed</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">AI visibility for small businesses</div>
+    <h1>They advise. We fix.</h1>
+    <p>When a customer asks ChatGPT, Claude, Perplexity, or Google AI who to hire,
+    your business is either in the answer or it isn't. Monitoring tools show you a score
+    and hand you a to-do list. FixMyMention does the work: we audit how AI engines read
+    your website, implement the fixes, and re-measure your score every month.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing" data-plan="audit">Get the $495 Audit</a>
+      <a class="btn btn-ghost" href="#minicheck">Run the free mini-check</a>
+    </div>
+    <p class="honest">The honest part: nobody can guarantee an AI will recommend your
+    business, and you should distrust anyone who promises it. We sell the work and the
+    measured before-and-after score — the part that can actually be delivered.</p>
+  </div>
+
+  <section id="compare">
+    <h2>Advice is cheap. Implementation is the product.</h2>
+    <p class="sub">The AI-visibility category is full of dashboards. Here is the difference
+    between watching the problem and fixing it.</p>
+    <table class="compare">
+      <thead>
+        <tr><th style="width:38%"></th><th>Monitoring tools</th><th>Draft generators</th><th>FixMyMention</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AI visibility score for your site</td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td class="us"><span class="yes">Yes</span></td></tr>
+        <tr><td>Findings with evidence and a prioritized fix list</td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td class="us"><span class="yes">Yes</span></td></tr>
+        <tr><td>Draft files for you to paste in yourself</td><td><span class="no">—</span></td><td><span class="yes">Yes</span></td><td class="us"><span class="yes">Yes</span></td></tr>
+        <tr><td>Fixes implemented on your site, for you</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="us"><span class="yes">Yes</span></td></tr>
+        <tr><td>Score re-measured and reported every month</td><td>Score only</td><td><span class="no">—</span></td><td class="us"><span class="yes">Yes</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Three steps, repeated monthly. No dashboard for you to learn,
+    no homework handed back to you.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">STEP 1</div>
+        <h3>Audit</h3>
+        <p>We crawl your site the way AI crawlers do and score it 0–100 across AI-crawler
+        access, llms.txt, structured data, FAQ coverage, and business-identity signals.
+        Every finding comes with the evidence we actually saw on your pages.</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 2</div>
+        <h3>Fix</h3>
+        <p>We generate and apply the fixes: a curated llms.txt, explicit AI-crawler
+        access in robots.txt, Organization/LocalBusiness and FAQ schema, an FAQ page
+        built from your real answers, and consistent name, phone, and service-area
+        signals across your site.</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 3</div>
+        <h3>Re-measure</h3>
+        <p>Every month we re-run the audit and send you the new score next to the old
+        one, with what changed. You see exactly what the work did — measured, not asserted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fixes">
+    <h2>What gets fixed</h2>
+    <p class="sub">The technical signals AI engines use when they read a website and
+    decide which businesses to name. Many small-business sites are missing most of them.</p>
+    <ul class="checks">
+      <li>AI crawlers — GPTBot, ClaudeBot, PerplexityBot, Google-Extended — explicitly allowed in robots.txt instead of blocked or ignored</li>
+      <li>A curated /llms.txt that summarizes your business, services, and key pages for AI engines</li>
+      <li>Organization / LocalBusiness structured data carrying your real name, phone, address, and services</li>
+      <li>An FAQ page answering the questions your customers actually ask, marked up with FAQPage schema</li>
+      <li>Business name, phone, and service area stated consistently everywhere they appear</li>
+      <li>Titles, meta descriptions, and headings restructured so AI can extract direct answers</li>
+      <li>A sitemap crawlers can find, listing every public page</li>
+      <li>A monthly re-measurement report: your score, what moved, and what is next</li>
+    </ul>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="sub">Priced like a service, because it is one. Small-business
+    agency retainers for this kind of work are commonly listed at $1,500–$5,000
+    a month; software that only advises starts cheaper because advising is all
+    it does.</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>AI Visibility Audit</h3>
+        <div class="price">$495</div>
+        <div class="per">one time</div>
+        <ul>
+          <li>Full technical audit of your website</li>
+          <li>0–100 readiness score with evidence for every finding</li>
+          <li>Prioritized fix roadmap</li>
+          <li>Credited in full toward month one if Fix &amp; Monitor starts within 14 days</li>
+        </ul>
+        <a class="btn btn-ghost" style="color:var(--navy);border-color:#c8d0da" href="#" data-plan="audit">Order the audit</a>
+      </div>
+      <div class="plan featured">
+        <span class="tag">The fix, ongoing</span>
+        <h3 style="margin-top:10px">Fix &amp; Monitor</h3>
+        <div class="price">$299</div>
+        <div class="per">per month · or $2,990/year</div>
+        <ul>
+          <li>Everything in the audit, implemented for you</li>
+          <li>llms.txt, crawler access, schema, FAQ, and entity fixes applied</li>
+          <li>Monthly re-measurement with a score-movement report</li>
+          <li>Fixes maintained as your site and services change</li>
+        </ul>
+        <a class="btn btn-primary" href="#" data-plan="fix-monitor">Start Fix &amp; Monitor</a>
+      </div>
+      <div class="plan">
+        <h3>Multi-Location</h3>
+        <div class="price">$599</div>
+        <div class="per">per month · or $5,990/year</div>
+        <ul>
+          <li>Up to 5 locations or brands</li>
+          <li>Full audit and fix implementation per location</li>
+          <li>Per-location scores, one combined monthly report</li>
+          <li>Everything in Fix &amp; Monitor</li>
+        </ul>
+        <a class="btn btn-ghost" style="color:var(--navy);border-color:#c8d0da" href="#" data-plan="multi-location">Start Multi-Location</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="minicheck">
+    <h2>Free 5-point mini-check</h2>
+    <p class="sub">Not ready for the full audit? The mini-check runs five of the
+    audit's checks — crawler access, llms.txt, schema, FAQ, and identity signals —
+    and emails you your score and your top three gaps. No card, no obligation.</p>
+    <div class="minicheck">
+      <form id="minicheck-form" novalidate>
+        <div>
+          <label for="mc-name">Business name</label>
+          <input id="mc-name" name="business_name" type="text" required autocomplete="organization">
+        </div>
+        <div>
+          <label for="mc-site">Website</label>
+          <input id="mc-site" name="website" type="text" required placeholder="yourbusiness.com">
+        </div>
+        <div>
+          <label for="mc-email">Email</label>
+          <input id="mc-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div style="align-self:end">
+          <button class="btn btn-primary" type="submit">Check my site</button>
+        </div>
+      </form>
+      <div class="status" id="minicheck-status" role="status"></div>
+      <p class="form-note">The mini-check is a teaser: the full audit includes the
+      complete findings, the evidence, and the fix pack that resolves them.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Questions, answered straight</h2>
+    <details>
+      <summary>Can you guarantee ChatGPT will recommend us?</summary>
+      <p>No — nobody can, and any service that promises it is selling you a story.
+      AI answers change constantly and no outside service controls them. What we
+      guarantee is concrete and checkable: the fixes are implemented on your site,
+      and your readiness score is re-measured and reported every month. We sell the
+      work and the measured score, never a promised recommendation.</p>
+    </details>
+    <details>
+      <summary>How is this different from Otterly, Peec, or the Semrush AI toolkit?</summary>
+      <p>Those are monitoring tools: they show you a score, list recommendations,
+      and leave the work to you. FixMyMention is a service built on the same kind of
+      measurement — the difference is we implement the changes and then re-measure
+      to prove what moved. They advise. We fix.</p>
+    </details>
+    <details>
+      <summary>What exactly changes on my website?</summary>
+      <p>Five things, in plain terms: your robots.txt explicitly welcomes the major
+      AI crawlers; a new /llms.txt file summarizes your business for AI engines;
+      structured data (schema) states your business name, phone, address, and
+      services in the format AI reads best; an FAQ page answers your customers' real
+      questions with FAQ schema; and your name, phone, and service area are made
+      consistent across your pages. Nothing about your prices, branding, or wording
+      changes without your facts behind it — every claim in the fix pack comes from
+      information you provide.</p>
+    </details>
+    <details>
+      <summary>How do the fixes get onto my site?</summary>
+      <p>Two ways. Give us temporary access and we apply them directly; or we deliver
+      the complete fix pack with plain-English steps for WordPress, Wix, Squarespace,
+      or plain HTML, and verify the result once it's live. Either way, the monthly
+      re-measurement only counts what is actually on your site.</p>
+    </details>
+    <details>
+      <summary>How fast will my score move?</summary>
+      <p>The fixes themselves usually land within days of starting. Your readiness
+      score is re-measured monthly, so movement shows in your next report. When AI
+      engines change their answers is on their schedule, not ours — which is exactly
+      why we report a measured technical score instead of promising mentions.</p>
+    </details>
+    <details>
+      <summary>What if I only want the audit?</summary>
+      <p>That's fine — the audit stands on its own, and plenty of businesses start
+      there. If you start Fix &amp; Monitor within 14 days of the audit, the full
+      $495 is credited toward your first month.</p>
+    </details>
+    <details>
+      <summary>Which website platforms do you work with?</summary>
+      <p>WordPress, Wix, Squarespace, and hand-built HTML sites. Some platforms
+      restrict root-level files like llms.txt or robots.txt editing; where a
+      platform blocks part of the fix list, the audit report says so plainly and
+      the remaining fixes still apply.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><strong>FixMyMention</strong> — AI visibility audits and fixes for small businesses.</p>
+    <p>Readiness scores measure the technical signals AI engines use when reading a
+    website. A score is not a ranking, a citation, or a guarantee that any AI system
+    will recommend a business.</p>
+  </footer>
+
+</div>
+
+<script>
+/* =====================================================================
+   PLACEHOLDER ENDPOINTS — wired by the main agent after the quality gate.
+   Do not replace these with invented URLs. While a value starts with
+   "PLACEHOLDER", the page runs in pre-launch mode: checkout buttons and
+   the mini-check form explain that ordering opens at launch and send
+   nothing anywhere.
+   ===================================================================== */
+const MINI_CHECK_ENDPOINT = "PLACEHOLDER_MINI_CHECK_ENDPOINT";
+const STRIPE_AUDIT_URL = "https://buy.stripe.com/dRmdRbfh22Ii5xxdKc6oo0p";
+const STRIPE_FIX_MONITOR_URL = "https://buy.stripe.com/cNi17sN8SEdmW0dd35y6oo0q";
+const STRIPE_MULTI_LOCATION_URL = "https://buy.stripe.com/6oUdRbfh2fv46BBdKc6oo0r";
+
+const PLAN_URLS = {
+  "audit": STRIPE_AUDIT_URL,
+  "fix-monitor": STRIPE_FIX_MONITOR_URL,
+  "multi-location": STRIPE_MULTI_LOCATION_URL
+};
+
+function isPlaceholder(value) {
+  return !value || value.indexOf("PLACEHOLDER") === 0;
+}
+
+document.querySelectorAll("[data-plan]").forEach(function (el) {
+  el.addEventListener("click", function (ev) {
+    const url = PLAN_URLS[el.getAttribute("data-plan")];
+    if (isPlaceholder(url)) {
+      ev.preventDefault();
+      alert("Checkout opens at launch. In the meantime, the free mini-check below will score your site and show your top three gaps.");
+      document.getElementById("minicheck").scrollIntoView({ behavior: "smooth" });
+    } else {
+      el.setAttribute("href", url);
+    }
+  });
+});
+
+document.getElementById("minicheck-form").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  const status = document.getElementById("minicheck-status");
+  const payload = {
+    business_name: document.getElementById("mc-name").value.trim(),
+    website: document.getElementById("mc-site").value.trim(),
+    email: document.getElementById("mc-email").value.trim()
+  };
+  if (!payload.business_name || !payload.website || !payload.email) {
+    status.textContent = "Please fill in all three fields so we can run the check and send it to you.";
+    return;
+  }
+  if (isPlaceholder(MINI_CHECK_ENDPOINT)) {
+    status.textContent = "Mini-check submissions open at launch — nothing was sent. Please check back shortly.";
+    return;
+  }
+  status.textContent = "Running your mini-check…";
+  fetch(MINI_CHECK_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(function (resp) {
+    status.textContent = resp.ok
+      ? "Done — your mini-check is on its way to " + payload.email + "."
+      : "Something went wrong submitting the check. Please try again.";
+  }).catch(function () {
+    status.textContent = "Something went wrong submitting the check. Please try again.";
+  });
+});
+</script>
+</body>
+</html>
