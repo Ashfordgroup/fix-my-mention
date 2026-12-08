@@ -243,8 +243,11 @@
         </div>
       </form>
       <div class="status" id="minicheck-status" role="status"></div>
-      <p class="form-note">The mini-check is a teaser: the full audit includes the
-      complete findings, the evidence, and the fix pack that resolves them.</p>
+      <p class="form-note">Submitting opens your email app with the request
+      addressed to us — just press send there, and we will run your check and
+      reply with your score and top three gaps. The mini-check is a teaser: the
+      full audit includes the complete findings, the evidence, and the fix pack
+      that resolves them.</p>
     </div>
   </section>
 
@@ -323,7 +326,7 @@
    the mini-check form explain that ordering opens at launch and send
    nothing anywhere.
    ===================================================================== */
-const MINI_CHECK_ENDPOINT = "PLACEHOLDER_MINI_CHECK_ENDPOINT";
+const MINI_CHECK_ENDPOINT = "mailto:hello@fixmymention.com";
 const STRIPE_AUDIT_URL = "https://buy.stripe.com/dRmdRbfh22Ii5xxdKc6oo0p";
 const STRIPE_FIX_MONITOR_URL = "https://buy.stripe.com/cNi17sN8SEdmW0dd35y6oo0q";
 const STRIPE_MULTI_LOCATION_URL = "https://buy.stripe.com/6oUdRbfh2fv46BBdKc6oo0r";
@@ -367,22 +370,14 @@ document.getElementById("minicheck-form").addEventListener("submit", function (e
     status.textContent = "Please fill in all three fields so we can run the check and send it to you.";
     return;
   }
-  if (isPlaceholder(MINI_CHECK_ENDPOINT)) {
-    status.textContent = "Mini-check submissions open at launch — nothing was sent. Please check back shortly.";
-    return;
-  }
-  status.textContent = "Running your mini-check…";
-  fetch(MINI_CHECK_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  }).then(function (resp) {
-    status.textContent = resp.ok
-      ? "Done — your mini-check is on its way to " + payload.email + "."
-      : "Something went wrong submitting the check. Please try again.";
-  }).catch(function () {
-    status.textContent = "Something went wrong submitting the check. Please try again.";
-  });
+  const body = "Business name: " + payload.business_name + "\n"
+    + "Website: " + payload.website + "\n"
+    + "Email: " + payload.email + "\n\n"
+    + "Please run my free 5-point mini-check.";
+  window.location.href = MINI_CHECK_ENDPOINT
+    + "?subject=" + encodeURIComponent("FixMyMention mini-check request")
+    + "&body=" + encodeURIComponent(body);
+  status.textContent = "Your email app should now open with the request addressed to us — press send there, and we will run your mini-check and reply with your score and your top three gaps.";
 });
 </script>
 </body>
